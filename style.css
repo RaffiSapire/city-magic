@@ -68,9 +68,7 @@ li{margin:.6rem 0}
 .narrow h3{font-size:calc(1.2rem + .4vw);margin:2rem 0}
 .center{text-align:center;margin-top:2.5rem}
 
-.site-foot{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;padding:80px 7.6vw}
-.site-foot a{color:inherit;text-decoration:none}
-.site-foot a:hover{text-decoration:underline}
+.site-foot{padding:80px 7.6vw}
 
 @media(max-width:767px){
  :root{--gutter:6vw}
@@ -90,7 +88,7 @@ li{margin:.6rem 0}
  .joy blockquote{padding:30px;margin:-40px 0 0 8vw;position:relative}
  .prose,.narrow{padding-inline:var(--gutter)}
  .prose .definition{margin-inline:24px}
- .site-foot{grid-template-columns:1fr;text-align:center}
+ .site-foot{text-align:center}
 }
 @media(prefers-reduced-motion:no-preference){
  .js .fade{opacity:0;transform:translateY(12px)}
