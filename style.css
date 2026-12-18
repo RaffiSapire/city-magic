@@ -31,14 +31,14 @@ a:focus-visible,button:focus-visible{outline:3px solid #f5a800;outline-offset:3p
 .nav .btn{padding:.8rem 1.8rem;margin-left:.3rem}
 .menu{display:none}
 
-.hero,.mayor{position:relative;display:flex;color:#fff;isolation:isolate}
-.hero>img,.mayor>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero::after,.mayor::after{content:"";position:absolute;inset:0;background:rgb(0 0 0/.15);z-index:-1}
+.hero{position:relative;display:flex;color:#fff;isolation:isolate}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero:has(img)::after{content:"";position:absolute;inset:0;background:rgb(0 0 0/.15);z-index:-1}
 .hero{min-height:max(100svh,640px);align-items:center;padding:130px var(--gutter) 70px}
 .hero h1{max-width:9.2em;margin-bottom:2.2rem}
-.mayor{min-height:max(66vh,440px);align-items:flex-end;padding:120px var(--gutter) 44px}
-.mayor>img{object-position:50% 60%}
-.mayor h2{max-width:16em;margin-bottom:2rem;text-shadow:0 1px 14px rgb(0 0 0/.45)}
+.hero:not(:has(img)){background:var(--blue)}
+.home:not(:has(.hero img)) :is(.logo,.nav>a:not(.btn),.menu){color:#fff}
+.home:not(:has(.hero img)) .nav .btn{background:#fff;color:var(--blue)}
 .intro{max-width:30rem;margin:auto;text-align:center;padding:66px 1.5rem}
 .intro h2{margin-bottom:2.5rem}
 
@@ -50,6 +50,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #f5a800;outline-offset:3p
 .joy{padding:66px var(--gutter);display:grid;grid-template-columns:repeat(20,1fr)}
 .joy img{grid-area:1/1/2/15;width:100%}
 .joy blockquote{grid-area:1/11/2/21;align-self:center;background:var(--stone);margin:0;padding:44px}
+.joy:not(:has(img)) blockquote{grid-area:1/4/2/18;text-align:center}
 .joy cite{display:block;margin-top:1.2rem}
 
 .prose{max-width:914px;margin:auto;padding:80px 40px 66px}
@@ -81,6 +82,9 @@ li{margin:.6rem 0}
  .js .nav{display:none;position:fixed;inset:0;background:#fff;flex-direction:column;justify-content:center;gap:1.8rem;font-size:1.6rem;z-index:3}
  .js .nav.open{display:flex}
  .js .logo{z-index:4}
+ .site-head:has(.nav.open) :is(.logo,.nav>a:not(.btn),.menu){color:#000!important}
+ .site-head:has(.nav.open) .nav .btn{background:var(--blue)!important;color:#fff!important}
+ .joy:not(:has(img)) blockquote{margin:0}
  html:not(.js) .site-head{flex-wrap:wrap}
  .grid{grid-template-columns:1fr;gap:56px;margin:56px 0}
  .cats{padding-bottom:80px}
